@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Tabletop Compendium</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Launcher Screen -->
+    <div id="launcher" class="screen active">
+      <div class="launcher-card">
+        <h1>Tabletop Compendium</h1>
+        <p class="subtitle">Lay your device flat on the table and play together</p>
+        
+        <div class="game-grid">
+          <button class="game-btn" data-game="ludo">
+            <span class="game-icon">🎲</span>
+            <span class="game-title">Ludo</span>
+            <span class="game-meta">2–4 Players</span>
+          </button>
+          <button class="game-btn" data-game="snakes">
+            <span class="game-icon">🪜</span>
+            <span class="game-title">Slides &amp; Ladders</span>
+            <span class="game-meta">2–4 Players</span>
+          </button>
+          <button class="game-btn" data-game="chinese">
+            <span class="game-icon">⭐</span>
+            <span class="game-title">Chinese Checkers</span>
+            <span class="game-meta">2, 3, 4 or 6 Players</span>
+          </button>
+          <button class="game-btn" data-game="checkers">
+            <span class="game-icon">⚫</span>
+            <span class="game-title">Checkers</span>
+            <span class="game-meta">2 Players</span>
+          </button>
+        </div>
+
+        <div id="setup-panel" class="setup-panel hidden">
+          <h2 id="setup-title">Setup</h2>
+          <div class="setup-row">
+            <label>Players:</label>
+            <div id="player-count-btns" class="pill-group"></div>
+          </div>
+          <div class="setup-row">
+            <label class="toggle-label">
+              <input type="checkbox" id="auto-rotate-toggle" checked />
+              <span>Auto-rotate active HUD / board for each seat</span>
+            </label>
+          </div>
+          <div class="setup-actions">
+            <button id="cancel-setup" class="btn secondary">Back</button>
+            <button id="start-game" class="btn primary">Start Game</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Table Screen -->
+    <div id="table-screen" class="screen">
+      <!-- Top Bar Controls -->
+      <div class="top-controls">
+        <button id="btn-menu" class="icon-btn" title="Main Menu">☰ Menu</button>
+        <span id="game-header-title">Ludo</span>
+        <button id="btn-rotate-mode" class="icon-btn" title="Toggle Seat Rotation">🔄 Rotate: ON</button>
+      </div>
+
+      <!-- Tabletop Play Area -->
+      <div class="table-arena">
+        <!-- Corner / Edge Seat HUDs -->
+        <div id="seat-0" class="seat-hud seat-bottom" data-seat="0"></div>
+        <div id="seat-1" class="seat-hud seat-top" data-seat="1"></div>
+        <div id="seat-2" class="seat-hud seat-left" data-seat="2"></div>
+        <div id="seat-3" class="seat-hud seat-right" data-seat="3"></div>
+        <div id="seat-4" class="seat-hud seat-top-left" data-seat="4"></div>
+        <div id="seat-5" class="seat-hud seat-bottom-right" data-seat="5"></div>
+
+        <!-- Central Board Container -->
+        <div id="board-wrapper" class="board-wrapper">
+          <canvas id="board-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Winner Modal -->
+      <div id="winner-modal" class="modal hidden">
+        <div class="modal-box">
+          <div class="trophy">🏆</div>
+          <h2 id="winner-text">Player 1 Wins!</h2>
+          <div class="modal-actions">
+            <button id="btn-play-again" class="btn primary">Play Again</button>
+            <button id="btn-modal-menu" class="btn secondary">Choose Game</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="games/ludo.js"></script>
+  <script src="games/snakes.js"></script>
+  <script src="games/chinese_checkers.js"></script>
+  <script src="games/checkers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
